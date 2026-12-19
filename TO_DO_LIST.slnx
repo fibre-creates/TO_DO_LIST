@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TO_DO_LIST/TO_DO_LIST.vcxproj" />
+</Solution>
