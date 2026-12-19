@@ -5,6 +5,9 @@
 #include <string>
 #include <list>
 #include <ctime>
+#include <fstream>
+#include <stdexcept>
+
 using namespace std;
 class TODO {
     int id;  
@@ -34,22 +37,62 @@ public:
 
 
 };
+
+void savetasks(list<TODO>& todo) {    // makes a file and  saves the tasks
+    ofstream file("task.txt");
+    if (!file.is_open()) {
+        cout << "error opening file!";
+        return;
+    }
+    for (auto it = todo.begin();it != todo.end();it++) {
+        file << it->getID() << "," << it->getDiscription() << "," << it->isCompleted() << endl;
+    }
+    file.close();
+}
+
+void loadtasks(list<TODO>& todo) {      // load the tasks from last time
+    ifstream file("task.txt");
+    if (!file.is_open()) {
+        cout << "file doesnt exist";
+        return;
+    }
+    string line;
+    while (getline(file, line)) {
+        int id;
+        string disc;
+        bool comp;
+
+        size_t first = line.find(',');       // size.t stores size
+        size_t second = line.rfind(',');     // rfind = reverse find
+
+        if (first == string::npos || second == first) {      // string::npos == position not found
+            continue;  
+        }
+        id = stoi(line.substr(0, first));              // extracts / subtracts first - 0 and extracts it
+        disc = line.substr(first + 1, second - first - 1);
+        comp = (line.substr(second + 1) == "1");        // inner bracket extracts and outer checks if == 1 true else false 
+
+        TODO new_item;                // push to class methods
+        new_item.create(disc, id);
+        new_item.setCompleted(comp);
+        todo.push_back(new_item);
+    }
+    file.close();
+}
 int main()
 {
-    try {
+    try { 
         char input_option;
         int input_id;
         string input_disc;
 
-        string version = "v0.0.1";
+        string version = "v0.0.2";
         list<TODO> todo;
         list<TODO>::iterator it; //iterator in todolist
 
+        loadtasks(todo);
+
         srand(time(NULL)); // brand new seed for random number generator
-
-        todo.clear(); // to clear the list
-
-
 
         while (1) {
             system("cls"); // clears the screen
@@ -90,6 +133,7 @@ int main()
                     if (input_id == it->getID()) {
                         found = true;
                         it->setCompleted(true);
+                        savetasks(todo);
                         break;
                     }
                 }
@@ -127,6 +171,7 @@ int main()
                 TODO new_item;
                 new_item.create(input_disc,new_id);
                 todo.push_back(new_item);
+                savetasks(todo);
             }
             else if (input_option == 'd') {
                 cout << "Enter id of the work you wanna delete: ";
@@ -137,6 +182,7 @@ int main()
                 for (it = todo.begin();it != todo.end();it++) {
                     if (it->getID() == input_id) {
                         todo.erase(it);
+                        savetasks(todo);
                         found = true;
                         break;
                     }
@@ -153,6 +199,7 @@ int main()
                 cin >> alert;
                 if (alert == 1) {
                     todo.clear();
+                    savetasks(todo);
                 }
             }
             else {
