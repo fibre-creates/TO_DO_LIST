@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="TO_DO_LIST/TO_DO_LIST.vcxproj" />
+  <Project Path="TO_DO_LIST/TO_DO_LIST.vcxproj" Id="c9581132-35eb-4d2a-a2b5-c7c4903dd1f2" />
 </Solution>
